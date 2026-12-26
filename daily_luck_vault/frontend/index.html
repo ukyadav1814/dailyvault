@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Daily Luck Vault</title>
+  <meta name="description" content="Free-to-Play simulated arcade Telegram Mini App with 5 luck-based mini-games." />
+  <meta name="theme-color" content="#0b0e17" />
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Optional Adsgram Rewarded Ad SDK (gracefully skipped when unavailable) -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">V</div>
+        <div>
+          <div class="brand-title">Daily Luck Vault</div>
+          <div class="brand-sub" id="userBadge">Connecting...</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <div class="stat-pill streak-pill" title="Daily Streak">
+          <span>🔥</span>
+          <span id="headerStreak">0</span>
+        </div>
+        <div class="stat-pill balance-pill" title="Vault Coins Balance">
+          <span class="coin-dot">VC</span>
+          <span id="headerBalance">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="demo-banner hidden" id="demoBanner">
+      <span>Local Browser Demo Mode</span>
+      <span class="demo-pill" id="demoUserIdLabel"></span>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ================= TAB 1: HOME ================= -->
+      <section class="tab-panel active" id="tab-home" data-tab="home">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow">VAULT COINS BALANCE</div>
+              <div class="hero-balance" id="heroBalance">0 <span>VC</span></div>
+              <div class="hero-usd" id="heroUsd">≈ $0.0000 USD (0.000000 TON)</div>
+            </div>
+            <div class="verified-chip" id="verifiedChip">Unverified</div>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Streak</div>
+              <div class="mini-stat-val"><span id="homeStreak">0</span> days</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Ads Watched</div>
+              <div class="mini-stat-val" id="homeAds">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Referrals</div>
+              <div class="mini-stat-val" id="homeRefs">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Streak Check-In Card -->
+        <div class="card streak-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Check-In Streak</h2>
+              <p class="card-sub" id="streakSubText">Claim daily Vault Coins & unlock withdrawals at Day 5.</p>
+            </div>
+            <span class="tag tag-gold" id="streakDayTag">Day 0/5</span>
+          </div>
+          <div class="streak-dots" id="streakDots"></div>
+          <button class="btn btn-gold btn-full" id="claimStreakBtn">Claim Daily Bonus</button>
+        </div>
+
+        <!-- Quick-Launch 5 Games -->
+        <div class="section-head">
+          <h2>Arcade Modules</h2>
+          <button class="link-btn" data-nav="games">See All ›</button>
+        </div>
+        <div class="game-grid">
+          <button class="game-tile" data-launch-game="big_small">
+            <div class="game-tile-icon ic-dice">🎲</div>
+            <div class="game-tile-info">
+              <div class="game-tile-title">Big / Small</div>
+              <div class="game-tile-meta">2x Payout · 1–14 Die</div>
+            </div>
+            <span class="turns-badge" id="home-turns-big_small">2</span>
+          </button>
+
+          <button class="game-tile" data-launch-game="mines">
+            <div class="game-tile-icon ic-mines">💣</div>
+            <div class="game-tile-info">
+              <div class="game-tile-title">Mines 5×5</div>
+              <div class="game-tile-meta">Ad Rescue · Jackpot Hint</div>
+            </div>
+            <span class="turns-badge" id="home-turns-mines">2</span>
+          </button>
+
+          <button class="game-tile" data-launch-game="crash">
+            <div class="game-tile-icon ic-crash">🚀</div>
+            <div class="game-tile-info">
+              <div class="game-tile-title">Crash Rocket</div>
+              <div class="game-tile-meta">Up to 15x Multiplier</div>
+            </div>
+            <span class="turns-badge" id="home-turns-crash">2</span>
+          </button>
+
+          <button class="game-tile" data-launch-game="spin_wheel">
+            <div class="game-tile-icon ic-spin">🎡</div>
+            <div class="game-tile-info">
+              <div class="game-tile-title">Lucky Spin</div>
+              <div class="game-tile-meta">FREE · +1000 VC Jackpot</div>
+            </div>
+            <span class="turns-badge" id="home-turns-spin_wheel">3</span>
+          </button>
+
+          <button class="game-tile game-tile-wide" data-launch-game="plinko">
+            <div class="game-tile-icon ic-plinko">🟣</div>
+            <div class="game-tile-info">
+              <div class="game-tile-title">Plinko Pyramid</div>
+              <div class="game-tile-meta">8 Peg Rows · 0.2x to 10x Slots</div>
+            </div>
+            <span class="turns-badge" id="home-turns-plinko">2</span>
+          </button>
+        </div>
+
+        <!-- F2P Compliance Disclaimer -->
+        <div class="disclaimer-box">
+          <strong>100% Free-to-Play Notice:</strong> Daily Luck Vault is a simulated casino arcade.
+          Users can never deposit or risk real money. Vault Coins (VC) are virtual points; optional
+          micro-rewards are subsidized strictly by ad revenue and subject to Proof-of-Work checks.
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: GAMES ================= -->
+      <section class="tab-panel" id="tab-games" data-tab="games">
+        <div class="game-tabs" role="tablist">
+          <button class="game-pill active" data-game-tab="big_small">🎲 Big/Small</button>
+          <button class="game-pill" data-game-tab="mines">💣 Mines</button>
+          <button class="game-pill" data-game-tab="crash">🚀 Crash</button>
+          <button class="game-pill" data-game-tab="spin_wheel">🎡 Spin</button>
+          <button class="game-pill" data-game-tab="plinko">🟣 Plinko</button>
+        </div>
+
+        <!-- GAME 1: BIG / SMALL -->
+        <div class="game-panel active" id="panel-big_small">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Big / Small</h2>
+                <p class="card-sub">Predict 1–7 (Small) or 8–14 (Big) for a 2x payout.</p>
+              </div>
+              <span class="tag tag-violet" id="bsTurnsBadge">2 left</span>
+            </div>
+
+            <div class="dice-arena">
+              <div class="vault-die" id="bsDie">?</div>
+              <div class="arena-note" id="bsStatusText">Pick your side & wager to roll!</div>
+              <div class="streak-indicator" id="bsStreakBadge">Win streak: 0</div>
+            </div>
+
+            <div class="choice-row">
+              <button class="choice-btn active" id="bsChoiceSmall" data-bs-choice="small">
+                <span class="choice-title">SMALL</span>
+                <span class="choice-range">1 – 7 (2x)</span>
+              </button>
+              <button class="choice-btn" id="bsChoiceBig" data-bs-choice="big">
+                <span class="choice-title">BIG</span>
+                <span class="choice-range">8 – 14 (2x)</span>
+              </button>
+            </div>
+
+            <div class="bet-control">
+              <label for="bsBet">Bet (VC)</label>
+              <div class="bet-row">
+                <input type="number" id="bsBet" min="10" max="100" step="10" value="20" />
+                <div class="chip-row">
+                  <button class="chip" data-set-bet="bsBet" data-val="10">10</button>
+                  <button class="chip" data-set-bet="bsBet" data-val="25">25</button>
+                  <button class="chip" data-set-bet="bsBet" data-val="50">50</button>
+                  <button class="chip" data-set-bet="bsBet" data-val="100">100</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold btn-full" id="bsPlayBtn">Roll Vault Die (2x)</button>
+            <button class="btn btn-ghost btn-full hidden mt-8" id="bsRefillBtn">📺 Watch Ad for +1 Turn</button>
+          </div>
+        </div>
+
+        <!-- GAME 2: MINES 5x5 -->
+        <div class="game-panel" id="panel-mines">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Mines 5×5</h2>
+                <p class="card-sub">Reveal gold coins & cash out before hitting a bomb.</p>
+              </div>
+              <span class="tag tag-violet" id="minesTurnsBadge">2 left</span>
+            </div>
+
+            <div class="mines-hud">
+              <div class="hud-box">
+                <span class="hud-label">Multiplier</span>
+                <span class="hud-val gold" id="minesMult">1.00x</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">Potential Win</span>
+                <span class="hud-val emerald" id="minesPotential">0 VC</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">Safe Found</span>
+                <span class="hud-val" id="minesSafe">0</span>
+              </div>
+            </div>
+
+            <div class="mines-grid" id="minesGrid"></div>
+            <div class="mines-banner hidden" id="minesBanner"></div>
+
+            <div class="mines-controls" id="minesSetupControls">
+              <div class="split-row">
+                <div class="bet-control">
+                  <label for="minesBet">Bet (VC)</label>
+                  <input type="number" id="minesBet" min="10" max="100" step="10" value="20" />
+                </div>
+                <div class="bet-control">
+                  <label for="minesCount">Mines (1–5)</label>
+                  <select id="minesCount">
+                    <option value="1">1 Mine</option>
+                    <option value="2">2 Mines</option>
+                    <option value="3" selected>3 Mines</option>
+                    <option value="4">4 Mines</option>
+                    <option value="5">5 Mines</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-gold btn-full" id="minesStartBtn">Start Mines Round</button>
+              <button class="btn btn-ghost btn-full hidden mt-8" id="minesRefillBtn">📺 Watch Ad for +1 Turn</button>
+            </div>
+
+            <div class="mines-active-controls hidden" id="minesActiveControls">
+              <button class="btn btn-emerald btn-full" id="minesCashoutBtn" disabled>Cash Out (0 VC)</button>
+              <button class="btn btn-ghost btn-full mt-8" id="minesForfeitBtn">End Round</button>
+            </div>
+
+            <div class="mines-rescue-controls hidden" id="minesRescueControls">
+              <button class="btn btn-gold btn-full pulse-glow" id="minesRescueBtn">📺 Watch Ad to Defuse Bomb</button>
+              <button class="btn btn-danger btn-full mt-8" id="minesDeclineRescueBtn">Accept Loss & Reveal Jackpot</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: CRASH ROCKET -->
+        <div class="game-panel" id="panel-crash">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Crash Rocket</h2>
+                <p class="card-sub">Cash out before the rocket crashes for huge multipliers.</p>
+              </div>
+              <span class="tag tag-violet" id="crashTurnsBadge">2 left</span>
+            </div>
+
+            <div class="canvas-wrap crash-wrap">
+              <canvas id="crashCanvas" width="420" height="230"></canvas>
+              <div class="crash-overlay">
+                <div class="crash-mult" id="crashMult">1.00x</div>
+                <div class="crash-tip hidden" id="crashTip"></div>
+              </div>
+            </div>
+
+            <div class="bet-control mt-12">
+              <label for="crashBet">Bet (VC)</label>
+              <div class="bet-row">
+                <input type="number" id="crashBet" min="10" max="100" step="10" value="20" />
+                <div class="chip-row">
+                  <button class="chip" data-set-bet="crashBet" data-val="10">10</button>
+                  <button class="chip" data-set-bet="crashBet" data-val="25">25</button>
+                  <button class="chip" data-set-bet="crashBet" data-val="50">50</button>
+                  <button class="chip" data-set-bet="crashBet" data-val="100">100</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold btn-full" id="crashStartBtn">Launch Rocket</button>
+            <button class="btn btn-emerald btn-full hidden pulse-glow" id="crashCashoutBtn">Cash Out (1.00x)</button>
+            <button class="btn btn-ghost btn-full hidden mt-8" id="crashRefillBtn">📺 Watch Ad for +1 Turn</button>
+          </div>
+        </div>
+
+        <!-- GAME 4: LUCKY SPIN WHEEL -->
+        <div class="game-panel" id="panel-spin_wheel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lucky Spin Wheel</h2>
+                <p class="card-sub">3 FREE spins daily — land on the 1,000 VC Jackpot slice!</p>
+              </div>
+              <span class="tag tag-violet" id="spinTurnsBadge">3 left</span>
+            </div>
+
+            <div class="wheel-wrap">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="spinCanvas" width="290" height="290"></canvas>
+            </div>
+
+            <div class="arena-note center" id="spinStatusText">Ready to spin for FREE!</div>
+
+            <button class="btn btn-gold btn-full mt-12" id="spinBtn">Spin Wheel (FREE)</button>
+            <button class="btn btn-emerald btn-full hidden mt-8 pulse-glow" id="spinAdBonusBtn">📺 Watch Ad for Bonus Spin</button>
+            <button class="btn btn-ghost btn-full hidden mt-8" id="spinRefillBtn">📺 Watch Ad for +1 Turn</button>
+
+            <div class="odds-table">
+              <div><span>+5 VC (Small)</span><strong>70%</strong></div>
+              <div><span>+25 VC (Medium)</span><strong>20%</strong></div>
+              <div><span>Ad Spin Bonus</span><strong>8%</strong></div>
+              <div><span class="gold">+1,000 VC Jackpot</span><strong class="gold">2%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 5: PLINKO -->
+        <div class="game-panel" id="panel-plinko">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Plinko Pyramid</h2>
+                <p class="card-sub">Drop the vault orb across 8 rows of pegs.</p>
+              </div>
+              <span class="tag tag-violet" id="plinkoTurnsBadge">2 left</span>
+            </div>
+
+            <div class="canvas-wrap plinko-wrap">
+              <canvas id="plinkoCanvas" width="420" height="285"></canvas>
+            </div>
+            <div class="arena-note center" id="plinkoStatusText">Choose your wager & drop the ball!</div>
+            <div class="history-chips" id="plinkoHistory"></div>
+
+            <div class="bet-control mt-8">
+              <label for="plinkoBet">Bet (VC)</label>
+              <div class="bet-row">
+                <input type="number" id="plinkoBet" min="10" max="100" step="10" value="20" />
+                <div class="chip-row">
+                  <button class="chip" data-set-bet="plinkoBet" data-val="10">10</button>
+                  <button class="chip" data-set-bet="plinkoBet" data-val="25">25</button>
+                  <button class="chip" data-set-bet="plinkoBet" data-val="50">50</button>
+                  <button class="chip" data-set-bet="plinkoBet" data-val="100">100</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold btn-full" id="plinkoDropBtn">Drop Plinko Ball</button>
+            <button class="btn btn-ghost btn-full hidden mt-8" id="plinkoRefillBtn">📺 Watch Ad for +1 Turn</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: WATCH & EARN ================= -->
+      <section class="tab-panel" id="tab-ads" data-tab="ads">
+        <div class="card hero-ads-card">
+          <div class="eyebrow">ADSGRAM REWARD CENTER</div>
+          <h2 class="card-title big-title">Watch & Earn Vault Coins</h2>
+          <p class="card-sub">
+            Every short rewarded ad directly funds the community Reward Pool and boosts your
+            Proof-of-Work withdrawal progress (15 ads required).
+          </p>
+          <div class="ad-progress-wrap">
+            <div class="progress-meta">
+              <span>Lifetime Ads Progress</span>
+              <strong id="adProgressLabel">0 / 15</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill gold" id="adProgressBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Instant +50 VC Bonus</h3>
+              <p class="card-sub">Watch 1 rewarded ad to credit Vault Coins right away.</p>
+            </div>
+            <span class="tag tag-emerald">+50 VC</span>
+          </div>
+          <button class="btn btn-gold btn-full" id="watchAdCoinsBtn">📺 Watch Ad (+50 VC)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Refill Extra Game Turn</h3>
+              <p class="card-sub">Add +1 turn to any game (capped per UTC day).</p>
+            </div>
+            <span class="tag tag-violet" id="adRefillCapTag">0 / 2 today</span>
+          </div>
+          <div class="bet-control">
+            <label for="adRefillGameSelect">Select Game</label>
+            <select id="adRefillGameSelect">
+              <option value="big_small">🎲 Big / Small</option>
+              <option value="mines">💣 Mines 5×5</option>
+              <option value="crash">🚀 Crash Rocket</option>
+              <option value="plinko">🟣 Plinko Pyramid</option>
+              <option value="spin_wheel">🎡 Lucky Spin Wheel</option>
+            </select>
+          </div>
+          <button class="btn btn-emerald btn-full" id="watchAdTurnBtn">📺 Watch Ad (+1 Extra Turn)</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Central Reward Pool Transparency</h3>
+          <div class="pool-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Pool Balance</div>
+              <div class="mini-stat-val emerald" id="poolBalanceUsd">$0.0000</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Total Ad Views</div>
+              <div class="mini-stat-val" id="poolImpressions">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Revenue Share</div>
+              <div class="mini-stat-val gold">50%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: REFERRALS & WITHDRAW ================= -->
+      <section class="tab-panel" id="tab-referrals" data-tab="referrals">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Invite Friends & Earn</h2>
+              <p class="card-sub">
+                Get <strong class="gold">+500 VC</strong> & +1 Verified Referral after your friend plays
+                their first game turn (Verification Lock).
+              </p>
+            </div>
+            <span class="tag tag-emerald" id="refCountTag">0 verified</span>
+          </div>
+
+          <div class="ref-link-box">
+            <input type="text" id="refLinkInput" readonly value="Loading..." />
+            <button class="btn btn-gold btn-sm" id="copyRefBtn">Copy</button>
+          </div>
+          <button class="btn btn-violet btn-full mt-8" id="shareRefBtn">Share on Telegram</button>
+
+          <div class="ref-stats-row">
+            <div>
+              <span class="hud-label">Total Invited</span>
+              <strong id="refTotalInvited">0</strong>
+            </div>
+            <div>
+              <span class="hud-label">Verified</span>
+              <strong class="emerald" id="refVerifiedCount">0</strong>
+            </div>
+            <div>
+              <span class="hud-label">Pending 1st Turn</span>
+              <strong class="gold" id="refPendingCount">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof-of-Work Withdrawal Lock -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Proof-of-Work Withdrawal Lock</h2>
+              <p class="card-sub">Complete all checks to request a TON micro-reward payout.</p>
+            </div>
+            <span class="tag tag-danger" id="withdrawStatusTag">LOCKED</span>
+          </div>
+
+          <ul class="pow-list" id="powChecklist"></ul>
+
+          <div class="withdraw-estimate" id="withdrawEstimateBox">
+            <div>Est. Value: <strong id="withdrawUsdEst">$0.0000 USD</strong></div>
+            <div>Est. TON: <strong id="withdrawTonEst">0.000000 TON</strong></div>
+          </div>
+
+          <div class="bet-control mt-12">
+            <label for="tonWalletInput">TON Wallet Address</label>
+            <input type="text" id="tonWalletInput" placeholder="EQ... or UQ... (Tonkeeper / Telegram Wallet)" />
+          </div>
+
+          <button class="btn btn-gold btn-full" id="withdrawBtn" disabled>Withdraw to TON Wallet</button>
+          <p class="tiny-note" id="withdrawLockReason"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-nav="games">
+        <span class="nav-icon">🎮</span>
+        <span>Games</span>
+      </button>
+      <button class="nav-item" data-nav="ads">
+        <span class="nav-icon">📺</span>
+        <span>Watch & Earn</span>
+      </button>
+      <button class="nav-item" data-nav="referrals">
+        <span class="nav-icon">👥</span>
+        <span>Invite</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Ad Simulation Modal (used in Dev Mode / when Adsgram SDK unavailable) -->
+  <div class="modal-backdrop hidden" id="adModal">
+    <div class="modal-card">
+      <div class="eyebrow">REWARDED AD SPONSOR</div>
+      <h3 class="modal-title" id="adModalTitle">Loading Short Ad...</h3>
+      <p class="card-sub">Please stay for the countdown to claim your verified reward.</p>
+      <div class="ad-countdown-ring">
+        <span id="adCountdownNum">3</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill gold" id="adModalProgress" style="width: 0%"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="adModalCancelBtn">Cancel</button>
+        <button class="btn btn-gold btn-sm" id="adModalClaimBtn" disabled>Claim Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
